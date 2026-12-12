@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoloWave AI — Hand-Controlled 3D &amp; Spatial Synth</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <canvas id="universe-canvas" aria-label="Universo 3D interactivo"></canvas>
+
+  <!-- HUD Superior -->
+  <header class="hud-top">
+    <div class="hud-card brand">
+      <span class="ai-dot" aria-hidden="true"></span>
+      <div>
+        <h1>HOLOWAVE AI</h1>
+        <p>Visión Computacional + Universo 3D + Sintetizador DSP</p>
+      </div>
+    </div>
+
+    <div class="hud-card telemetry">
+      <div class="metric">
+        <span>Entrada</span>
+        <strong id="stat-mode">Mouse / Táctil</strong>
+      </div>
+      <div class="metric">
+        <span>Manos AI</span>
+        <strong id="stat-hands">0</strong>
+      </div>
+      <div class="metric">
+        <span>Gesto</span>
+        <strong id="stat-gesture">Libre</strong>
+      </div>
+      <div class="metric">
+        <span>Nota</span>
+        <strong id="stat-note">—</strong>
+      </div>
+      <div class="metric">
+        <span>FPS</span>
+        <strong id="stat-fps">60</strong>
+      </div>
+    </div>
+  </header>
+
+  <!-- Preview Picture-in-Picture de cámara + esqueleto AI -->
+  <div id="vision-pip" class="hud-card vision-pip hidden">
+    <video id="webcam-video" playsinline muted class="sr-only"></video>
+    <canvas id="vision-overlay" width="280" height="158"></canvas>
+    <span class="pip-label">Neural Hand Tracking · 21 Landmarks</span>
+  </div>
+
+  <!-- Dock Inferior -->
+  <section class="hud-card hud-dock" aria-label="Controles principales">
+    <div class="dock-row">
+      <button id="btn-camera" class="hud-btn primary" type="button">
+        Activar Cámara AI
+      </button>
+      <button id="btn-audio" class="hud-btn" type="button" aria-pressed="false">
+        Audio Espacial: OFF
+      </button>
+
+      <label class="sr-only" for="mode-select">Formación 3D</label>
+      <select id="mode-select" class="hud-select" title="Formación cósmica">
+        <option value="galaxy">Modo: Galaxia Espiral</option>
+        <option value="sphere">Modo: Esfera Dyson</option>
+        <option value="wave">Modo: Onda Cuántica</option>
+      </select>
+
+      <label class="sr-only" for="scale-select">Escala musical</label>
+      <select id="scale-select" class="hud-select" title="Escala armónica">
+        <option value="pentatonic">C Menor Pentatónica</option>
+        <option value="dorian">D Dórica Cósmica</option>
+        <option value="lydian">F Lidia Etérea</option>
+      </select>
+
+      <button id="btn-pulse" class="hud-btn" type="button">Pulso de Energía</button>
+      <canvas id="audio-spectrum" class="spectrum-canvas" width="132" height="32" aria-label="Espectro de audio"></canvas>
+    </div>
+
+    <span id="status-msg" class="status-msg">
+      Enciende el Audio Espacial y mueve tus manos (o el cursor) para tocar música y moldear la galaxia 3D
+    </span>
+  </section>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
